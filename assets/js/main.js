@@ -11,6 +11,7 @@ document.addEventListener('click', (e) => {
   if (!btn) return;
   const text = btn.getAttribute('data-copy');
   if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  if (typeof gtag === 'function') gtag('event', 'copy_contact', { value_type: btn.getAttribute('data-copy').includes('@') ? 'email' : 'other' });
   const hint = btn.querySelector('.copy-hint');
   if (!hint) return;
   const ko = document.documentElement.lang === 'ko';
